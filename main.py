@@ -39,7 +39,7 @@ dummy_lane = road.RoadWithLanes(center_x, ROAD_WIDTH, LANE_COUNT, 0, 0)
 # Set up Traffic
 
 
-shadows = [car.Car(dummy_lane.getLaneCenter(1), 500, 30, 50, "AI") for i in range(25)]
+shadows = [car.Car(dummy_lane.getLaneCenter(1), 500, 30, 50, "AI") for i in range(15)]
 mc = shadows[0]
 
 traffic = [
@@ -89,7 +89,7 @@ def getBrain():
                 shadows[i].brain.mutate(newbrain,0.1)
 
 
-
+getBrain()
 while running:
     # dt is delta time in seconds. It decouples physics from frame rate.
     dt = clock.tick(60) / 1000
@@ -97,10 +97,7 @@ while running:
 
     keys = pygame.key.get_pressed()
     
-    if keys[pygame.K_r]:
-        restart_script()
-    if keys[pygame.K_s]:
-        save()
+
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:

@@ -1,4 +1,5 @@
-import random 
+import random
+import copy
 import utils
 
 class Level:
@@ -51,11 +52,16 @@ class NeuralNetwork:
         return outputs
 
     @staticmethod
-    def mutate(network, amount = 1):
-        """Allows the AI to learn by slightly shifting its weights (Genetic Algorithm)."""
+    def mutate(network, amount=1):
+        """Shift weights and biases slightly — each call gets its own random direction."""
         for level in network.levels:
             for i in range(len(level.biases)):
-                level.biases[i] = utils.lerp(level.biases[i],random.random() * 2 - 1,amount)
+                level.biases[i] = utils.lerp(level.biases[i], random.random() * 2 - 1, amount)
             for i in range(len(level.weights)):
                 for j in range(len(level.weights[i])):
-                    level.weights[i][j] = utils.lerp(level.weights[i][j],random.random() * 2 - 1,amount)
+                    level.weights[i][j] = utils.lerp(level.weights[i][j], random.random() * 2 - 1, amount)
+
+    @staticmethod
+    def copy(network):
+        """Return a deep copy of a network so mutations don't affect the original."""
+        return copy.deepcopy(network)

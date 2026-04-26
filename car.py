@@ -5,7 +5,7 @@ from network import NeuralNetwork
 from sensor import Sensor
 
 class Car:
-    def __init__(self, x, y, width, height, controlType, referenceToTheMainCar=None, maxspeed=10):
+    def __init__(self, x, y, width, height, controlType, referenceToTheMainCar=None, maxspeed=8):
         self.x = x
         self.y = y
         self.width = width
