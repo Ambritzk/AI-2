@@ -136,6 +136,7 @@ class Car:
     def assessDamage(self, borders, traffic):
         for i in range(len(borders)):
             if utils.polysIntersect(self.polygon, borders[i]):
+                print('Hit border')
                 return True
         for i in range(len(traffic)):
             if utils.polysIntersect(self.polygon, traffic[i].polygon):

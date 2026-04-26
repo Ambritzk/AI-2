@@ -23,7 +23,7 @@ running = True
 ROAD_WIDTH = 300
 LANE_COUNT = 3
 CHUNK_SIZE = 1000
-STAGNATION_TIMEOUT = 25.0
+STAGNATION_TIMEOUT = 50.0
 
 center_x = screen.get_width() / 2
 
@@ -34,41 +34,35 @@ mc = shadows[0]
 
 traffic = [
     car.Car(dummy_lane.getLaneCenter(1), mc.y - 100, 30, 50, "DUMMY", mc, 6),
-    car.Car(dummy_lane.getLaneCenter(0), mc.y - 300, 30, 50, "DUMMY", mc, 6),
-    car.Car(dummy_lane.getLaneCenter(2), mc.y - 300, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(0), mc.y, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(2), mc.y, 30, 50, "DUMMY", mc, 6),
+
+
+
+    car.Car(dummy_lane.getLaneCenter(1), mc.y - 400, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(2), mc.y - 500, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(0), mc.y - 500, 30, 50, "DUMMY", mc, 6),
 ]
 
-t = [car.Car(dummy_lane.getLaneCenter(0), mc.y - 600, 30, 50, "DUMMY", mc, 6),
-    car.Car(dummy_lane.getLaneCenter(2), mc.y + 600, 30, 50, "DUMMY", mc, 6),
-    car.Car(dummy_lane.getLaneCenter(2), mc.y - 900, 30, 50, "DUMMY", mc, 6),
-    car.Car(dummy_lane.getLaneCenter(1), mc.y + 900, 30, 50, "DUMMY", mc, 6)]
-
 chunk_cache = {}
-last_chunk_index = None
-active_borders = []
 
-def get_active_borders(chunk_index):
-    global last_chunk_index, active_borders
-    if chunk_index == last_chunk_index:
-        return active_borders
-
+def get_borders_for_range(min_chunk, max_chunk):
+    """Build borders covering every chunk between the slowest and fastest car."""
     borders = []
-    for dy in [-1, 0, 1]:
-        idx = chunk_index + dy
+    for idx in range(min_chunk - 1, max_chunk + 2):
         if idx not in chunk_cache:
             top = idx * CHUNK_SIZE
             chunk_cache[idx] = road.RoadWithLanes(center_x, ROAD_WIDTH, LANE_COUNT, top, top + CHUNK_SIZE)
         borders.extend(chunk_cache[idx].borders)
 
+    # Only prune chunks well outside the active range
     for key in list(chunk_cache):
-        if abs(key - chunk_index) > 3:
+        if key < min_chunk - 2 or key > max_chunk + 2:
             del chunk_cache[key]
 
-    last_chunk_index = chunk_index
-    active_borders = borders
-    return active_borders
+    return borders
 
-def save(flag = False):
+def save(flag=False):
     prev_car = None
     try:
         with open("brainsave.pkl", "rb") as f:
@@ -104,7 +98,7 @@ def getBrain():
         shadows[0].brain = NeuralNetwork.copy(newbrain)
         for i in range(1, len(shadows)):
             shadows[i].brain = NeuralNetwork.copy(newbrain)
-            NeuralNetwork.mutate(shadows[i].brain, 0.2)
+            NeuralNetwork.mutate(shadows[i].brain, 0.01)
 
 getBrain()
 
@@ -133,11 +127,18 @@ while running:
 
     screen.fill("purple")
 
-    current_chunk_index = int(mc.y // CHUNK_SIZE)
-    active_borders = get_active_borders(current_chunk_index)
+    # Cover every chunk any shadow currently occupies
+    all_y = [s.y for s in shadows]
+    min_chunk = int(min(all_y) // CHUNK_SIZE)
+    max_chunk = int(max(all_y) // CHUNK_SIZE)
+    active_borders = get_borders_for_range(min_chunk, max_chunk)
 
+    # Draw chunks visible on screen (centered on mc)
+    view_chunk = int(mc.y // CHUNK_SIZE)
     for dy in [-1, 0, 1]:
-        chunk_cache[current_chunk_index + dy].draw(screen, camera_x, camera_y)
+        idx = view_chunk + dy
+        if idx in chunk_cache:
+            chunk_cache[idx].draw(screen, camera_x, camera_y)
 
     minimum = min(shadows, key=car.Car.Gety)
     if mc.y > minimum.y:
@@ -163,8 +164,8 @@ while running:
     if all_dead or stagnation_timer >= STAGNATION_TIMEOUT:
         generation += 1
         print(f"Generation {generation} done | Best distance: {abs(mc.y - 500):.0f}")
-        #save()
-        #restart_script()
+        save()
+        restart_script()
 
     for traff in traffic:
         traff.Draw(screen, camera_x, camera_y)
@@ -176,7 +177,6 @@ while running:
     screen.set_alpha(255)
     mc.Draw(screen, camera_x, camera_y)
 
-    # HUD
     alive = sum(1 for s in shadows if not s.damaged)
     hud = [
         f"Generation : {generation}",
