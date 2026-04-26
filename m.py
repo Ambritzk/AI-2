@@ -33,8 +33,7 @@ shadows = [car.Car(dummy_lane.getLaneCenter(1), 500, 30, 50, "AI") for i in rang
 mc = shadows[0]
 
 traffic = [
-    car.Car(dummy_lane.getLaneCenter(1), mc.y - 150, 30, 50, "DUMMY", mc, 6),
-
+    car.Car(dummy_lane.getLaneCenter(1), mc.y - 100, 30, 50, "DUMMY", mc, 6),
 ]
 
 t = [car.Car(dummy_lane.getLaneCenter(0), mc.y - 600, 30, 50, "DUMMY", mc, 6),
@@ -103,7 +102,7 @@ def getBrain():
         shadows[0].brain = NeuralNetwork.copy(newbrain)
         for i in range(1, len(shadows)):
             shadows[i].brain = NeuralNetwork.copy(newbrain)
-            NeuralNetwork.mutate(shadows[i].brain, 0.1)
+            NeuralNetwork.mutate(shadows[i].brain, 0.2)
 
 getBrain()
 
