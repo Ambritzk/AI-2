@@ -29,7 +29,7 @@ class Car:
 
         if controlType != 'DUMMY':
             self.sensor = Sensor(self)
-            self.brain = NeuralNetwork([self.sensor.raycount, 6, 4])
+            self.brain = NeuralNetwork([self.sensor.raycount, 10, 4])
 
         self.damaged = False
         self.controlType = controlType

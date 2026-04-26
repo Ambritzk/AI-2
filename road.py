@@ -52,3 +52,9 @@ class RoadWithLanes:
     def getLaneCenter(self, laneIndex):
         linewidth = self.width / self.lanes
         return self.left + linewidth / 2 + laneIndex * linewidth
+
+
+    def GetLaneX(self,Li):
+        
+        lanewidth = self.width / self.lanes
+        return self.left + (lanewidth * Li)

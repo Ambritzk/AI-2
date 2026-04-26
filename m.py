@@ -29,25 +29,54 @@ center_x = screen.get_width() / 2
 
 dummy_lane = road.RoadWithLanes(center_x, ROAD_WIDTH, LANE_COUNT, 0, 0)
 
-shadows = [car.Car(dummy_lane.getLaneCenter(1), 500, 30, 50, "AI") for i in range(25)]
+shadows = [car.Car(dummy_lane.getLaneCenter(1), 500, 30, 50, "AI") for i in range(50)]
 mc = shadows[0]
 
-# traffic = [
-#     car.Car(dummy_lane.getLaneCenter(1), mc.y - 100, 30, 50, "DUMMY", mc, 6),
-#     car.Car(dummy_lane.getLaneCenter(0), mc.y, 30, 50, "DUMMY", mc, 6),
-#     car.Car(dummy_lane.getLaneCenter(2), mc.y, 30, 50, "DUMMY", mc, 6),
-
-
-
-
-#     car.Car(dummy_lane.getLaneCenter(1), mc.y - 400, 30, 50, "DUMMY", mc, 6),
-#     car.Car(dummy_lane.getLaneCenter(2), mc.y - 500, 30, 50, "DUMMY", mc, 6),
-#     car.Car(dummy_lane.getLaneCenter(0), mc.y - 500, 30, 50, "DUMMY", mc, 6),
-# ]
-
+temp = 100
 traffic = [
-    car.Car(dummy_lane.getLaneCenter(1), mc.y - 100, 30, 50, "DUMMY", mc, 6),
+    
+    car.Car(dummy_lane.getLaneCenter(0), mc.y - 2*temp, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(2), mc.y - 2*temp, 30, 50, "DUMMY", mc, 6),
+
+    car.Car(dummy_lane.getLaneCenter(0), mc.y - 4*temp, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(1), mc.y - 4*temp, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(2), mc.y - 4*temp, 30, 50, "DUMMY", mc, 6),
+
+
+
+
+
+    car.Car(dummy_lane.getLaneCenter(1), mc.y - 6*temp, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(2), mc.y - 6*temp, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(0), mc.y - 6*temp, 30, 50, "DUMMY", mc, 6),
+
+    car.Car(dummy_lane.GetLaneX(1), mc.y - 8*temp, 30, 50, "DUMMY", mc, 6),
+
+
+    car.Car(dummy_lane.GetLaneX(1), mc.y - 10*temp, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(0), mc.y - 11*temp, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(1), mc.y - 11*temp, 30, 50, "DUMMY", mc, 6),
+
+
+    car.Car(dummy_lane.getLaneCenter(1), mc.y + 2 * temp, 30, 50, "DUMMY", mc, 6),
+
+
+    car.Car(dummy_lane.GetLaneX(1), mc.y + temp, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.GetLaneX(2), mc.y + temp, 30, 50, "DUMMY", mc, 6)
+
+
+
 ]
+
+# traffic = [
+#     car.Car(dummy_lane.getLaneCenter(1), mc.y - 150, 30, 50, "DUMMY", mc, 6),
+#     car.Car(dummy_lane.getLaneCenter(2), mc.y - 400, 30, 50, "DUMMY", mc, 6),
+#     car.Car(dummy_lane.getLaneCenter(0), mc.y - 400, 30, 50, "DUMMY", mc, 6),
+#     car.Car(dummy_lane.getLaneCenter(1), mc.y - 500, 30, 50, "DUMMY", mc, 6),
+#     car.Car(dummy_lane.getLaneCenter(0), mc.y - 600, 30, 50, "DUMMY", mc, 6),
+#     car.Car(dummy_lane.getLaneCenter(1), mc.y - 600, 30, 50, "DUMMY", mc, 6),
+
+# ]
 
 chunk_cache = {}
 
@@ -83,6 +112,7 @@ def save(flag=False):
             return
 
         print(f"New record! Saving distance: {mc.distance:.0f}")
+    print('Saving')
     with open("brainsave.pkl", "wb") as f:
         pickle.dump(BestCar(mc.brain, mc.distance), f)
 
