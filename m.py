@@ -34,6 +34,8 @@ mc = shadows[0]
 
 traffic = [
     car.Car(dummy_lane.getLaneCenter(1), mc.y - 100, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(0), mc.y - 300, 30, 50, "DUMMY", mc, 6),
+    car.Car(dummy_lane.getLaneCenter(2), mc.y - 300, 30, 50, "DUMMY", mc, 6),
 ]
 
 t = [car.Car(dummy_lane.getLaneCenter(0), mc.y - 600, 30, 50, "DUMMY", mc, 6),
