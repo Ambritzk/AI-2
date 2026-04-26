@@ -23,25 +23,30 @@ running = True
 ROAD_WIDTH = 300
 LANE_COUNT = 3
 CHUNK_SIZE = 1000
-STAGNATION_TIMEOUT = 50.0
+STAGNATION_TIMEOUT = 80.0
 
 center_x = screen.get_width() / 2
 
 dummy_lane = road.RoadWithLanes(center_x, ROAD_WIDTH, LANE_COUNT, 0, 0)
 
-shadows = [car.Car(dummy_lane.getLaneCenter(1), 500, 30, 50, "AI") for i in range(50)]
+shadows = [car.Car(dummy_lane.getLaneCenter(1), 500, 30, 50, "AI") for i in range(25)]
 mc = shadows[0]
+
+# traffic = [
+#     car.Car(dummy_lane.getLaneCenter(1), mc.y - 100, 30, 50, "DUMMY", mc, 6),
+#     car.Car(dummy_lane.getLaneCenter(0), mc.y, 30, 50, "DUMMY", mc, 6),
+#     car.Car(dummy_lane.getLaneCenter(2), mc.y, 30, 50, "DUMMY", mc, 6),
+
+
+
+
+#     car.Car(dummy_lane.getLaneCenter(1), mc.y - 400, 30, 50, "DUMMY", mc, 6),
+#     car.Car(dummy_lane.getLaneCenter(2), mc.y - 500, 30, 50, "DUMMY", mc, 6),
+#     car.Car(dummy_lane.getLaneCenter(0), mc.y - 500, 30, 50, "DUMMY", mc, 6),
+# ]
 
 traffic = [
     car.Car(dummy_lane.getLaneCenter(1), mc.y - 100, 30, 50, "DUMMY", mc, 6),
-    car.Car(dummy_lane.getLaneCenter(0), mc.y, 30, 50, "DUMMY", mc, 6),
-    car.Car(dummy_lane.getLaneCenter(2), mc.y, 30, 50, "DUMMY", mc, 6),
-
-
-
-    car.Car(dummy_lane.getLaneCenter(1), mc.y - 400, 30, 50, "DUMMY", mc, 6),
-    car.Car(dummy_lane.getLaneCenter(2), mc.y - 500, 30, 50, "DUMMY", mc, 6),
-    car.Car(dummy_lane.getLaneCenter(0), mc.y - 500, 30, 50, "DUMMY", mc, 6),
 ]
 
 chunk_cache = {}
@@ -98,7 +103,7 @@ def getBrain():
         shadows[0].brain = NeuralNetwork.copy(newbrain)
         for i in range(1, len(shadows)):
             shadows[i].brain = NeuralNetwork.copy(newbrain)
-            NeuralNetwork.mutate(shadows[i].brain, 0.01)
+            NeuralNetwork.mutate(shadows[i].brain, 0.2)
 
 getBrain()
 
@@ -172,7 +177,7 @@ while running:
 
     screen.set_alpha(128)
     for shadow in shadows:
-        shadow.Draw(screen, camera_x, camera_y)
+        shadow.Draw(screen, camera_x, camera_y, drawSensor= False)
 
     screen.set_alpha(255)
     mc.Draw(screen, camera_x, camera_y)

@@ -5,7 +5,7 @@ from network import NeuralNetwork
 from sensor import Sensor
 
 class Car:
-    def __init__(self, x, y, width, height, controlType, referenceToTheMainCar=None, maxspeed=8):
+    def __init__(self, x, y, width, height, controlType, referenceToTheMainCar=None, maxspeed=7):
         self.x = x
         self.y = y
         self.width = width
@@ -65,7 +65,7 @@ class Car:
                 self.right = outputs[2]
                 self.reverse = outputs[3]
 
-    def Draw(self, screen, camera_x, camera_y):
+    def Draw(self, screen, camera_x, camera_y, drawSensor = True):
         color = "black" if self.controlType in ['KEYS', 'AI'] else "red"
         if self.damaged:
             color = "white"
@@ -74,7 +74,7 @@ class Car:
         pairs = [(p.get('x') - camera_x, p.get('y') - camera_y) for p in self.polygon]
         pygame.draw.polygon(screen, color, pairs)
         
-        if self.controlType in ['KEYS']:
+        if self.controlType in ['KEYS', 'AI'] and drawSensor == True:
             self.sensor.Draw(screen, camera_x, camera_y)
 
     def CreatePolygon(self):

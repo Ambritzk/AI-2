@@ -6,8 +6,8 @@ class Sensor:
     def __init__(self, car):
         self.car = car
         self.raycount = 15
-        self.rayLength = 200
-        self.raySpread = math.radians(45)
+        self.rayLength = 300
+        self.raySpread = math.radians(90)
 
         self.rays = []
         self.readings = []
